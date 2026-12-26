@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فروشگاه | نمد</title>
+<meta name="description" content="فروشگاه نمد: بیست قلم پوشاک و اکسسوری مردانه در هشت دسته؛ با فیلتر دسته‌بندی، محدوده‌ی قیمت، برچسب، جستجو و مرتب‌سازی.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M18 46V18h6l16 20V18h6v28h-6L24 26v20z' fill='%23ededed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.theme==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+</head>
+<body data-page="shop">
+<nav id="nav" aria-label="منوی اصلی">
+  <div class="links"><a href="index.html">خانه</a><a href="shop.html" aria-current="page">فروشگاه</a><a href="about.html">درباره</a><a href="journal.html">مجله</a><a href="contact.html">تماس</a></div>
+  <a class="logo" href="index.html" aria-label="نمد، صفحه‌ی اصلی"><img src="images/logo.png" alt="نمد" width="77" height="30"></a>
+  <div class="tools">
+    <button type="button" class="icon theme" aria-label="تغییر به حالت روشن" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    <button type="button" class="icon" id="openSearch" aria-label="جستجو در فروشگاه"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+    <button type="button" id="bag" class="bag" aria-label="سبد خرید" aria-haspopup="dialog" aria-controls="cart" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span>سبد</span><b>۰</b></button>
+    <button type="button" class="burger" aria-label="منو" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</nav>
+<div class="menu" id="menu"><a href="index.html" data-en="HOME">خانه</a><a href="shop.html" data-en="SHOP" aria-current="page">فروشگاه</a><a href="about.html" data-en="ABOUT">درباره</a><a href="journal.html" data-en="JOURNAL">مجله</a><a href="contact.html" data-en="CONTACT">تماس</a></div>
+<header class="phead">
+  <nav class="crumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span aria-hidden="true">/</span><span aria-current="page">فروشگاه</span></nav>
+  <p class="eyebrow" dir="ltr">The shop</p>
+  <h1>فروشگاه</h1>
+  <p class="phead__lead">بیست قلم کالا در هشت دسته؛ همه مشکی، همه ساخت نمد. دسته‌ی دلخواه را انتخاب کنید، جستجو کنید یا بر اساس قیمت و تازگی مرتب کنید.</p>
+</header>
+<main class="shop">
+  <aside class="filters" id="filters" aria-label="فیلتر کالاها">
+    <header class="filters__head">
+      <div>
+        <p class="filters__eyebrow"><span dir="ltr">Refine</span></p>
+        <h2>فیلترها</h2>
+      </div>
+      <button type="button" class="fclose" id="fClose" aria-label="بستن فیلترها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="filters__body">
+      <section class="fgroup" aria-labelledby="fgCat">
+        <h3 id="fgCat">دسته‌بندی</h3>
+        <div class="fopts" role="group" aria-label="دسته‌بندی">
+          <button type="button" class="fopt on" data-cat="all" data-label="همه" aria-pressed="true"><span>همه</span><i>۲۰</i></button>
+          <button type="button" class="fopt" data-cat="coats" data-label="پالتو و کت" aria-pressed="false"><span>پالتو و کت</span><i>۲</i></button>
+          <button type="button" class="fopt" data-cat="suits" data-label="کت‌وشلوار" aria-pressed="false"><span>کت‌وشلوار</span><i>۳</i></button>
+          <button type="button" class="fopt" data-cat="knit" data-label="بافت و یقه‌اسکی" aria-pressed="false"><span>بافت و یقه‌اسکی</span><i>۳</i></button>
+          <button type="button" class="fopt" data-cat="leather" data-label="چرم" aria-pressed="false"><span>چرم</span><i>۲</i></button>
+          <button type="button" class="fopt" data-cat="shirts" data-label="پیراهن و پولو" aria-pressed="false"><span>پیراهن و پولو</span><i>۳</i></button>
+          <button type="button" class="fopt" data-cat="trousers" data-label="شلوار" aria-pressed="false"><span>شلوار</span><i>۲</i></button>
+          <button type="button" class="fopt" data-cat="shoesbags" data-label="کیف و کفش" aria-pressed="false"><span>کیف و کفش</span><i>۳</i></button>
+          <button type="button" class="fopt" data-cat="accessories" data-label="اکسسوری" aria-pressed="false"><span>اکسسوری</span><i>۲</i></button>
+        </div>
+      </section>
+      <section class="fgroup" aria-labelledby="fgPrice">
+        <h3 id="fgPrice">محدوده‌ی قیمت</h3>
+        <div class="fprice">
+          <div class="fprice__box"><small>از</small><p><output id="pMinOut" for="pMin">۱۰۰۰۰۰۰</output><em>تومان</em></p></div>
+          <div class="fprice__box"><small>تا</small><p><output id="pMaxOut" for="pMax">۱۵۰۰۰۰۰۰</output><em>تومان</em></p></div>
+        </div>
+        <div class="frng" id="frng" dir="ltr">
+          <span class="frng__track" aria-hidden="true"></span>
+          <span class="frng__fill" aria-hidden="true"></span>
+          <input type="range" id="pMin" min="1000000" max="15000000" step="100000" value="1000000" aria-label="کمترین قیمت">
+          <input type="range" id="pMax" min="1000000" max="15000000" step="100000" value="15000000" aria-label="بیشترین قیمت">
+        </div>
+        <div class="frng__ends" aria-hidden="true"><span>۱ میلیون</span><span>۱۵ میلیون</span></div>
+      </section>
+      <section class="fgroup" aria-labelledby="fgTag">
+        <h3 id="fgTag">برچسب</h3>
+        <div class="ftags" role="group" aria-label="برچسب">
+          <button type="button" class="ftag" data-tag="sale" aria-pressed="false">تخفیف‌دار <i>۳</i></button>
+          <button type="button" class="ftag" data-tag="new" aria-pressed="false">جدید <i>۷</i></button>
+          <button type="button" class="ftag" data-tag="best" aria-pressed="false">پرفروش <i>۴</i></button>
+        </div>
+      </section>
+    </div>
+    <footer class="filters__foot">
+      <button type="button" class="btn btn--solid btn--wide" id="fApply">نمایش ۲۰ کالا</button>
+      <button type="button" class="fwipe" data-fclear disabled>پاک کردن همه‌ی فیلترها</button>
+    </footer>
+  </aside>
+  <div class="results">
+    <div class="rtop">
+      <form class="srch" id="shopForm" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" name="q" placeholder="جستجو در کالکشن؛ مثلاً پالتو" aria-label="جستجو در کالکشن" autocomplete="off"></form>
+      <button type="button" class="fbtn" id="fOpen" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>فیلترها</span><b class="fcount" hidden>۰</b></button>
+      <label class="sort"><span>مرتب‌سازی</span><select id="sort" aria-label="مرتب‌سازی کالاها"><option value="new">جدیدترین</option><option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option><option value="off">بیشترین تخفیف</option></select></label>
+    </div>
+    <div class="rbar">
+      <p class="shop__count" id="shopCount" aria-live="polite" tabindex="-1"><b>۲۰</b> کالا</p>
+      <div class="factive" id="fActive" hidden></div>
+    </div>
+    <div class="pgrid" id="pgrid">
+    <article class="card" data-slug="watch-black" data-cat="accessories" data-price="14800000" data-old="0" data-added="20" data-tag="new" data-name="ساعت مچی مشکی black wrist watch accessories اکسسوری">
+      <a class="card__fig" href="product-watch-black.html" aria-label="ساعت مچی مشکی">
+        <img src="images/product-watch-black.webp" alt="ساعت مچی مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-watch-black-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">اکسسوری <i dir="ltr">BLACK WRIST WATCH</i></p>
+        <h3><a href="product-watch-black.html">ساعت مچی مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۴٬۸۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="watch-black" aria-label="افزودن ساعت مچی مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="messenger-bag" data-cat="shoesbags" data-price="6450000" data-old="0" data-added="19" data-tag="new" data-name="کیف مسنجر چرم مشکی leather messenger bag shoesbags کیف و کفش">
+      <a class="card__fig" href="product-messenger-bag.html" aria-label="کیف مسنجر چرم مشکی">
+        <img src="images/product-messenger-bag.webp" alt="کیف مسنجر چرم مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-messenger-bag-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کیف و کفش <i dir="ltr">LEATHER MESSENGER BAG</i></p>
+        <h3><a href="product-messenger-bag.html">کیف مسنجر چرم مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۶٬۴۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="messenger-bag" aria-label="افزودن کیف مسنجر چرم مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="trousers-wide" data-cat="trousers" data-price="2950000" data-old="0" data-added="18" data-tag="new" data-name="شلوار گشاد مشکی wide trousers trousers شلوار">
+      <a class="card__fig" href="product-trousers-wide.html" aria-label="شلوار گشاد مشکی">
+        <img src="images/product-trousers-wide.webp" alt="شلوار گشاد مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-trousers-wide-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">شلوار <i dir="ltr">WIDE TROUSERS</i></p>
+        <h3><a href="product-trousers-wide.html">شلوار گشاد مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۲٬۹۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="trousers-wide" aria-label="افزودن شلوار گشاد مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="polo-ribbed" data-cat="shirts" data-price="2350000" data-old="0" data-added="17" data-tag="new" data-name="پولوشرت مشکی ribbed polo shirts پیراهن و پولو">
+      <a class="card__fig" href="product-polo-ribbed.html" aria-label="پولوشرت مشکی">
+        <img src="images/product-polo-ribbed.webp" alt="پولوشرت مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-polo-ribbed-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">پیراهن و پولو <i dir="ltr">RIBBED POLO</i></p>
+        <h3><a href="product-polo-ribbed.html">پولوشرت مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۲٬۳۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="polo-ribbed" aria-label="افزودن پولوشرت مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="shirt-satin" data-cat="shirts" data-price="3150000" data-old="0" data-added="16" data-tag="new" data-name="پیراهن ساتن مشکی satin shirt shirts پیراهن و پولو">
+      <a class="card__fig" href="product-shirt-satin.html" aria-label="پیراهن ساتن مشکی">
+        <img src="images/product-shirt-satin.webp" alt="پیراهن ساتن مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-shirt-satin-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">پیراهن و پولو <i dir="ltr">SATIN SHIRT</i></p>
+        <h3><a href="product-shirt-satin.html">پیراهن ساتن مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۳٬۱۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="shirt-satin" aria-label="افزودن پیراهن ساتن مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="shirt-wall" data-cat="shirts" data-price="2850000" data-old="0" data-added="15" data-tag="new" data-name="پیراهن مشکی دیوار black cotton shirt shirts پیراهن و پولو">
+      <a class="card__fig" href="product-shirt-wall.html" aria-label="پیراهن مشکی دیوار">
+        <img src="images/product-shirt-wall.webp" alt="پیراهن مشکی دیوار" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-shirt-wall-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">پیراهن و پولو <i dir="ltr">BLACK COTTON SHIRT</i></p>
+        <h3><a href="product-shirt-wall.html">پیراهن مشکی دیوار</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۲٬۸۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="shirt-wall" aria-label="افزودن پیراهن مشکی دیوار به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="rollneck-fine" data-cat="knit" data-price="3450000" data-old="0" data-added="14" data-tag="new" data-name="یقه‌اسکی ظریف مشکی fine rollneck knit بافت و یقه‌اسکی">
+      <a class="card__fig" href="product-rollneck-fine.html" aria-label="یقه‌اسکی ظریف مشکی">
+        <img src="images/product-rollneck-fine.webp" alt="یقه‌اسکی ظریف مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-rollneck-fine-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--new">جدید</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">بافت و یقه‌اسکی <i dir="ltr">FINE ROLLNECK</i></p>
+        <h3><a href="product-rollneck-fine.html">یقه‌اسکی ظریف مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۳٬۴۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="rollneck-fine" aria-label="افزودن یقه‌اسکی ظریف مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="leather-belt" data-cat="accessories" data-price="1450000" data-old="1850000" data-added="13" data-tag="sale" data-name="کمربند چرم مشکی leather belt accessories اکسسوری">
+      <a class="card__fig" href="product-leather-belt.html" aria-label="کمربند چرم مشکی">
+        <img src="images/product-leather-belt.webp" alt="کمربند چرم مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-leather-belt-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--off">٪۲۲ تخفیف</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">اکسسوری <i dir="ltr">LEATHER BELT</i></p>
+        <h3><a href="product-leather-belt.html">کمربند چرم مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱٬۴۵۰٬۰۰۰ <small>تومان</small></b><s>۱٬۸۵۰٬۰۰۰</s></div>
+          <button type="button" class="card__add" data-slug="leather-belt" aria-label="افزودن کمربند چرم مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="chelsea-boot" data-cat="shoesbags" data-price="5450000" data-old="6200000" data-added="12" data-tag="sale" data-name="بوت چلسی مشکی chelsea boot shoesbags کیف و کفش">
+      <a class="card__fig" href="product-chelsea-boot.html" aria-label="بوت چلسی مشکی">
+        <img src="images/product-chelsea-boot.webp" alt="بوت چلسی مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-chelsea-boot-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--off">٪۱۲ تخفیف</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کیف و کفش <i dir="ltr">CHELSEA BOOT</i></p>
+        <h3><a href="product-chelsea-boot.html">بوت چلسی مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۵٬۴۵۰٬۰۰۰ <small>تومان</small></b><s>۶٬۲۰۰٬۰۰۰</s></div>
+          <button type="button" class="card__add" data-slug="chelsea-boot" aria-label="افزودن بوت چلسی مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="derby-leather" data-cat="shoesbags" data-price="5950000" data-old="0" data-added="11" data-tag="" data-name="کفش دربی مشکی leather derby shoesbags کیف و کفش">
+      <a class="card__fig" href="product-derby-leather.html" aria-label="کفش دربی مشکی">
+        <img src="images/product-derby-leather.webp" alt="کفش دربی مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-derby-leather-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کیف و کفش <i dir="ltr">LEATHER DERBY</i></p>
+        <h3><a href="product-derby-leather.html">کفش دربی مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۵٬۹۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="derby-leather" aria-label="افزودن کفش دربی مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="trousers-pleated" data-cat="trousers" data-price="2750000" data-old="0" data-added="10" data-tag="" data-name="شلوار پلی‌دار مشکی pleated trousers trousers شلوار">
+      <a class="card__fig" href="product-trousers-pleated.html" aria-label="شلوار پلی‌دار مشکی">
+        <img src="images/product-trousers-pleated.webp" alt="شلوار پلی‌دار مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-trousers-pleated-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">شلوار <i dir="ltr">PLEATED TROUSERS</i></p>
+        <h3><a href="product-trousers-pleated.html">شلوار پلی‌دار مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۲٬۷۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="trousers-pleated" aria-label="افزودن شلوار پلی‌دار مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="leather-highcollar" data-cat="leather" data-price="14200000" data-old="0" data-added="9" data-tag="" data-name="کاپشن چرم یقه‌بلند high collar leather leather چرم">
+      <a class="card__fig" href="product-leather-highcollar.html" aria-label="کاپشن چرم یقه‌بلند">
+        <img src="images/product-leather-highcollar.webp" alt="کاپشن چرم یقه‌بلند" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-leather-highcollar-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">چرم <i dir="ltr">HIGH COLLAR LEATHER</i></p>
+        <h3><a href="product-leather-highcollar.html">کاپشن چرم یقه‌بلند</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۴٬۲۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="leather-highcollar" aria-label="افزودن کاپشن چرم یقه‌بلند به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="leather-jacket" data-cat="leather" data-price="12500000" data-old="0" data-added="8" data-tag="best" data-name="کاپشن چرم مشکی leather jacket leather چرم">
+      <a class="card__fig" href="product-leather-jacket.html" aria-label="کاپشن چرم مشکی">
+        <img src="images/product-leather-jacket.webp" alt="کاپشن چرم مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-leather-jacket-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--best">پرفروش</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">چرم <i dir="ltr">LEATHER JACKET</i></p>
+        <h3><a href="product-leather-jacket.html">کاپشن چرم مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۲٬۵۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="leather-jacket" aria-label="افزودن کاپشن چرم مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="cable-knit" data-cat="knit" data-price="3950000" data-old="4600000" data-added="7" data-tag="sale" data-name="بافت بافت‌درشت مشکی cable knit sweater knit بافت و یقه‌اسکی">
+      <a class="card__fig" href="product-cable-knit.html" aria-label="بافت بافت‌درشت مشکی">
+        <img src="images/product-cable-knit.webp" alt="بافت بافت‌درشت مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-cable-knit-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--off">٪۱۴ تخفیف</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">بافت و یقه‌اسکی <i dir="ltr">CABLE KNIT SWEATER</i></p>
+        <h3><a href="product-cable-knit.html">بافت بافت‌درشت مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۳٬۹۵۰٬۰۰۰ <small>تومان</small></b><s>۴٬۶۰۰٬۰۰۰</s></div>
+          <button type="button" class="card__add" data-slug="cable-knit" aria-label="افزودن بافت بافت‌درشت مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="knit-rollneck" data-cat="knit" data-price="4250000" data-old="0" data-added="6" data-tag="best" data-name="بافت یقه‌اسکی مشکی chunky rollneck knit بافت و یقه‌اسکی">
+      <a class="card__fig" href="product-knit-rollneck.html" aria-label="بافت یقه‌اسکی مشکی">
+        <img src="images/product-knit-rollneck.webp" alt="بافت یقه‌اسکی مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-knit-rollneck-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--best">پرفروش</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">بافت و یقه‌اسکی <i dir="ltr">CHUNKY ROLLNECK</i></p>
+        <h3><a href="product-knit-rollneck.html">بافت یقه‌اسکی مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۴٬۲۵۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="knit-rollneck" aria-label="افزودن بافت یقه‌اسکی مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="blazer-turtleneck" data-cat="suits" data-price="9600000" data-old="0" data-added="5" data-tag="" data-name="کت تک با یقه‌اسکی blazer and rollneck suits کت‌وشلوار">
+      <a class="card__fig" href="product-blazer-turtleneck.html" aria-label="کت تک با یقه‌اسکی">
+        <img src="images/product-blazer-turtleneck.webp" alt="کت تک با یقه‌اسکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-blazer-turtleneck-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کت‌وشلوار <i dir="ltr">BLAZER AND ROLLNECK</i></p>
+        <h3><a href="product-blazer-turtleneck.html">کت تک با یقه‌اسکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۹٬۶۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="blazer-turtleneck" aria-label="افزودن کت تک با یقه‌اسکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="suit-tuxedo" data-cat="suits" data-price="13900000" data-old="0" data-added="4" data-tag="" data-name="کت‌وشلوار مجلسی مشکی black tuxedo suits کت‌وشلوار">
+      <a class="card__fig" href="product-suit-tuxedo.html" aria-label="کت‌وشلوار مجلسی مشکی">
+        <img src="images/product-suit-tuxedo.webp" alt="کت‌وشلوار مجلسی مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-suit-tuxedo-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کت‌وشلوار <i dir="ltr">BLACK TUXEDO</i></p>
+        <h3><a href="product-suit-tuxedo.html">کت‌وشلوار مجلسی مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۳٬۹۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="suit-tuxedo" aria-label="افزودن کت‌وشلوار مجلسی مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="suit-black" data-cat="suits" data-price="10600000" data-old="0" data-added="3" data-tag="best" data-name="کت‌وشلوار مشکی black two piece suit suits کت‌وشلوار">
+      <a class="card__fig" href="product-suit-black.html" aria-label="کت‌وشلوار مشکی">
+        <img src="images/product-suit-black.webp" alt="کت‌وشلوار مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-suit-black-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--best">پرفروش</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">کت‌وشلوار <i dir="ltr">BLACK TWO PIECE SUIT</i></p>
+        <h3><a href="product-suit-black.html">کت‌وشلوار مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۰٬۶۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="suit-black" aria-label="افزودن کت‌وشلوار مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="coat-double" data-cat="coats" data-price="11400000" data-old="0" data-added="2" data-tag="" data-name="پالتوی دوسرینه مشکی double breasted coat coats پالتو و کت">
+      <a class="card__fig" href="product-coat-double.html" aria-label="پالتوی دوسرینه مشکی">
+        <img src="images/product-coat-double.webp" alt="پالتوی دوسرینه مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-coat-double-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">پالتو و کت <i dir="ltr">DOUBLE BREASTED COAT</i></p>
+        <h3><a href="product-coat-double.html">پالتوی دوسرینه مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۱۱٬۴۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="coat-double" aria-label="افزودن پالتوی دوسرینه مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-slug="coat-long" data-cat="coats" data-price="9800000" data-old="0" data-added="1" data-tag="best" data-name="پالتوی بلند مشکی long wool coat coats پالتو و کت">
+      <a class="card__fig" href="product-coat-long.html" aria-label="پالتوی بلند مشکی">
+        <img src="images/product-coat-long.webp" alt="پالتوی بلند مشکی" width="680" height="850" loading="lazy" decoding="async">
+        <img class="card__alt" src="images/product-coat-long-2.webp" alt="" width="560" height="700" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="badge badge--best">پرفروش</span>
+      </a>
+      <div class="card__meta">
+        <p class="card__cat">پالتو و کت <i dir="ltr">LONG WOOL COAT</i></p>
+        <h3><a href="product-coat-long.html">پالتوی بلند مشکی</a></h3>
+        <div class="card__buy">
+          <div class="card__price"><b>۹٬۸۰۰٬۰۰۰ <small>تومان</small></b></div>
+          <button type="button" class="card__add" data-slug="coat-long" aria-label="افزودن پالتوی بلند مشکی به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>افزودن</span></button>
+        </div>
+      </div>
+    </article>
+    </div>
+    <div class="empty" id="shopEmpty" hidden>
+      <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5"/></svg>
+      <h3>چیزی پیدا نشد.</h3>
+      <p>فیلترها را عوض کنید یا همه‌ی کالکشن را ببینید؛ شاید منظورتان کالای دیگری بوده است.</p>
+      <button type="button" class="btn" id="shopReset">پاک کردن فیلترها</button>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">
+      <img src="images/logo.png" alt="نمد" width="77" height="30">
+      <p>پوشاک مردانه؛ مشکی، مینیمال و ماندگار. هر قطعه در تعداد محدود و با دوخت دستی در تهران ساخته می‌شود.</p>
+    </div>
+    <nav class="foot__col" aria-label="دسترسی سریع"><h4>دسترسی</h4><ul><li><a href="index.html">خانه</a></li><li><a href="shop.html">فروشگاه</a></li><li><a href="about.html">درباره</a></li><li><a href="journal.html">مجله</a></li><li><a href="contact.html">تماس</a></li></ul></nav>
+    <nav class="foot__col" aria-label="دسته‌بندی‌ها"><h4>دسته‌بندی‌ها</h4><ul><li><a href="shop.html?cat=coats">پالتو و کت</a></li><li><a href="shop.html?cat=suits">کت‌وشلوار</a></li><li><a href="shop.html?cat=knit">بافت و یقه‌اسکی</a></li><li><a href="shop.html?cat=leather">چرم</a></li><li><a href="shop.html?cat=shirts">پیراهن و پولو</a></li><li><a href="shop.html?cat=trousers">شلوار</a></li><li><a href="shop.html?cat=shoesbags">کیف و کفش</a></li><li><a href="shop.html?cat=accessories">اکسسوری</a></li></ul></nav>
+    <div class="foot__col"><h4>نمایشگاه</h4>
+      <p>تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۲۸، طبقه‌ی دوم</p>
+      <p><a href="tel:+982188776655">۰۲۱ ۸۸۷۷ ۶۶۵۵</a></p>
+      <p><a href="mailto:hello@namad.studio" dir="ltr">hello@namad.studio</a></p>
+    </div>
+  </div>
+  <div class="foot__bar"><p>© ۱۴۰۵ نمد. تمام حقوق محفوظ است.</p><p>کالکشن زمستان ۱۴۰۵</p></div>
+</footer>
+<div class="fscrim" id="fScrim" aria-hidden="true"></div>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <header class="cart__head">
+    <h2 id="cartTitle">سبد خرید</h2><span class="cart__n" id="cartCount"></span>
+    <button type="button" class="icon" id="cartClose" aria-label="بستن سبد"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="cart__body" id="cartBody">
+    <ul class="citems" id="cartItems"></ul>
+    <div class="cempty" id="cartEmpty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg>
+      <p>سبد خرید شما خالی است.</p>
+      <a class="btn" href="shop.html">رفتن به فروشگاه</a>
+    </div>
+  </div>
+  <footer class="cart__foot" id="cartFoot">
+    <dl class="csum">
+      <div><dt>جمع کالاها</dt><dd id="sumSub">۰ تومان</dd></div>
+      <div><dt>هزینه ارسال</dt><dd id="sumShip">۰</dd></div>
+      <div class="csum__tot"><dt>مبلغ قابل پرداخت</dt><dd id="sumTot">۰ تومان</dd></div>
+    </dl>
+    <p class="cart__note" id="shipNote">ارسال رایگان برای سفارش‌های بالای ۵٬۰۰۰٬۰۰۰ تومان.</p>
+    <button type="button" class="btn btn--solid btn--wide" id="checkout">ادامه و پرداخت</button>
+  </footer>
+  <div class="cart__done" id="cartDone">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></svg>
+    <h3>سفارش شما ثبت شد.</h3>
+    <p>شماره پیگیری: <b id="orderCode" dir="ltr">NM-00000</b></p>
+    <p>همکاران ما برای هماهنگی ارسال و پرداخت، به‌زودی با شما تماس می‌گیرند.</p>
+    <a class="btn" href="shop.html" id="doneShop">بازگشت به فروشگاه</a>
+  </div>
+</aside>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="جستجو در فروشگاه" aria-hidden="true">
+  <div class="search__box">
+    <p class="search__label" dir="ltr">Search the collection</p>
+    <form class="search__form" action="shop.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" name="q" id="searchInput" placeholder="نام کالا را بنویسید؛ مثلاً پالتو" autocomplete="off" aria-label="جستجوی کالا">
+      <button class="btn btn--solid" type="submit">جستجو</button>
+      <button class="icon" type="button" id="searchClose" aria-label="بستن جستجو"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </form>
+    <div class="search__hints"><span>پیشنهاد:</span><button type="button" data-q="پالتو">پالتو</button><button type="button" data-q="بافت">بافت</button><button type="button" data-q="چرم">چرم</button><button type="button" data-q="پیراهن">پیراهن</button><button type="button" data-q="کفش">کفش</button><button type="button" data-q="ساعت">ساعت</button><button type="button" data-q="کت‌وشلوار">کت‌وشلوار</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
